@@ -6,29 +6,34 @@ Note that the opencoarrays library and gnuplot extend the functionality of the p
 # Directory structure
 Downloading the package on your computer will create the following directory structure: 
 
-> IDRS root directory
+> **IDRS** root directory
 
-> > MODULES The source code that forms the algorithmic heart of the package. 
+> > **MODULES** The source code of the package. 
 
-> > > IDRS Contains the source code of the IDR(s) algorithms.
+> > > **IDRS_ALGORITHMS** Contains:
+* idrs_module.f90: the source code of the IDR(s) algorithms
+* dense_la_module.f90: basic linear algebra routines used by idrs_module.f90
+* precision_module.f90: to set the working precision
 
-> > > INTERFACE Contains a general interface module to pass command line parameters
+> > > **IDRS_DRIVER** Contains:
+* idrs_driver_module.f90: wrapper routines that combine preconditioners, solvers, and plotting routines
 
-> > > PP_IDRS Contains a module with wrapper routines that combine preconditioners and solvers
+> > > **INTERFACE** Contains:
+* interface_module.f90: routines to pass command line parameters
 
-> > > PP_MATRIX Contains modules for the preconditioners and matrix-vector products
+> > > 
 
 > > EXAMPLES The set of examples to test the algorithms.
 
 > > > MATRIX_MARKET test problems in matrix-market format
 
-> > > DATA needed by some test problems
+> > > > DATA needed by some test problems
 
-> > > OCEAN_DATA for ocean problems Sag and Stommel in matrix-market format
+> > > > > OCEAN_DATA for ocean problems Sag and Stommel in matrix-market format
 
-> > > WEDGE_DATA for Helmholtz problem Wedge
+> > > > > WEDGE_DATA for Helmholtz problem Wedge
 
-> > > RANDOM dense random test problems
+> > > > RANDOM dense random test problems
 
 > > > STENCIL test problems that use stencil-based matrix-vector multiplication 
 
