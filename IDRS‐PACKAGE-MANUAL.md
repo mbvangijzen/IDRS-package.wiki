@@ -11,15 +11,15 @@ Downloading the package on your computer will create the following directory str
 > > **MODULES** The source code of the package. 
 
 > > > **IDRS_ALGORITHMS** Contains:
-> * idrs_module.f90: the source code of the IDR(s) algorithms
-> * dense_la_module.f90: basic linear algebra routines used by idrs_module.f90
+> > > * idrs_module.f90: the source code of the IDR(s) algorithms
+> > > * dense_la_module.f90: basic linear algebra routines used by idrs_module.f90
 > * precision_module.f90: to set the working precision
 
 > > > **IDRS_DRIVER** Contains:
-* idrs_driver_module.f90: wrapper routines that combine preconditioners, solvers, and plotting routines
+> > > * idrs_driver_module.f90: wrapper routines that combine preconditioners, solvers, and plotting routines
 
 > > > **INTERFACE** Contains:
-* interface_module.f90: routines to pass command line parameters
+> > > * interface_module.f90: routines to pass command line parameters
 
 > > > 
 
