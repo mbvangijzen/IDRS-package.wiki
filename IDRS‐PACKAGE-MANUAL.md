@@ -13,7 +13,7 @@ Downloading the package on your computer will create the following directory str
 > > > **IDRS_ALGORITHMS** Contains:
 > > > * idrs_module.f90: the source code of the IDR(s) algorithms
 > > > * dense_la_module.f90: basic linear algebra routines used by idrs_module.f90
-> * precision_module.f90: to set the working precision
+> > > * precision_module.f90: to set the working precision
 
 > > > **IDRS_DRIVER** Contains:
 > > > * idrs_driver_module.f90: wrapper routines that combine preconditioners, solvers, and plotting routines
@@ -21,7 +21,9 @@ Downloading the package on your computer will create the following directory str
 > > > **INTERFACE** Contains:
 > > > * interface_module.f90: routines to pass command line parameters
 
-> > > 
+> > > **MATRIX_OPERATIONS** Contain:
+> > > * matrix_module.f90: matrix operations that are not specific for a certain format: preconditioned matrix-vector multiuplication, polynomial preconditioning and deflation. Needs routines for matrix-vector multiplication, and preconditioning operations.
+> > > * user_module.f90: matrix-vector multiplication, preconditioning operations and LU decomposition in CRS, COO, DENSE and CDS formats.
 
 > > EXAMPLES The set of examples to test the algorithms.
 
