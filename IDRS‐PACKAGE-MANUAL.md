@@ -7,30 +7,22 @@ Note that the opencoarrays library and gnuplot extend the functionality of the p
 Downloading the package on your computer will create the following directory structure: 
 
 > **IDRS** root directory
-
 > > **MODULES** The source code of the package. 
-
 > > > **IDRS_ALGORITHMS** Contains:
 > > > * idrs_module.f90: the source code of the IDR(s) algorithms
 > > > * dense_la_module.f90: basic linear algebra routines used by idrs_module.f90
 > > > * precision_module.f90: to set the working precision
-
 > > > **IDRS_DRIVER** Contains:
 > > > * idrs_driver_module.f90: wrapper routines that combine preconditioners, solvers, and plotting routines
-
 > > > **INTERFACE** Contains:
 > > > * interface_module.f90: routines to pass command line parameters
-
 > > > **MATRIX_OPERATIONS** Contains:
 > > > * matrix_module.f90: matrix operations that are not specific for a certain format: preconditioned matrix-vector multiuplication, polynomial preconditioning and deflation. Needs routines for matrix-vector multiplication, and preconditioning operations.
 > > > * user_module.f90: matrix-vector multiplication, preconditioning operations and LU decomposition in CRS, COO, DENSE and CDS formats. Also contains routines to convert standard matrix formats into the user_matrix data structure used in the package.
-
 > > > **RECYCLE** Contains:
 > > > * recycle_module.f90: routines to compute a spectral recycling subspace
-
 > > **EXAMPLES** The set of examples to test the algorithms.
-
-> > > **MATRIX_MARKET** Test problems in matrix-market format. Contains
+> > > **MATRIX_MARKET** Test problems in matrix-market format. Contains:
 > > > * pagerank.f90: pagerank problem
 > > > * room_impedance.f90: room acoustics
 > > > * room_neumann.f90: room acoustics
@@ -38,21 +30,21 @@ Downloading the package on your computer will create the following directory str
 > > > * stommel.f90: ocean circulation
 > > > * wedge_neumann.f90: geoacoustics
 > > > * wedge_sommerfeld.f90: geoacoustics 
-> > > > **DATA** Data in matrix-market format needed by the test problems. 
-> > > > > **OCEAN_DATA** for ocean problems sag and stommel
-> > > > > **PAGERANK_DATA** for ranking problem pagerank
-> > > > > **ROOM_DATA** for acoustic problems room_neumann and room_impedance
-> > > > > **WEDGE_DATA** for Helmholtz problem wedge_neumann and wedge_sommerfeld
+> > > > **DATA** Data in matrix-market format needed by the test problems.
+> > > > > **OCEAN_DATA** for ocean problems sag and stommel.
+> > > > > **PAGERANK_DATA** for ranking problem pagerank.
+> > > > > **ROOM_DATA** for acoustic problems room_neumann and room_impedance.
+> > > > > **WEDGE_DATA** for Helmholtz problem wedge_neumann and wedge_sommerfeld.
+> > > **STENCIL** Stencil based test problems. Contains:
+> > > * cdr.f90: convection-diffusion-reaction problem.
+> > > * room.f90: room acoustics, 3D version of the matrix-market test problem room_impedance.f90.
+> > > **TEST_FORMAT** Random integer, real and complex test problems in the four data format DENSE, CRS, COO, and CDS. Contains:
+> > > * test_complex.f90: complex version
+> > > * test_integer.f90: integer version
+> > > * test_real.f90: real version
+> > > **TOEPLITZ** Test problems with Toeplitz matrices. Contains:
+> > > * toeplitz.f90: two Toeplitz test problems: one real and one complex
+> > > **TOP** Finite Elements topology optimization problems. Contains:
+> > > * top_opt.f90: four different topology optimization problems.
 
-> > > > **TEST_FORMATS** dense random test problems
-
-> > > STENCIL test problems that use stencil-based matrix-vector multiplication 
-
-> > > TOEPLITZ test problems with Toeplitz matrices
-
-> > > TOP finite elements topology optimization test problems
-
-
-# Interface
-# Examples
 
