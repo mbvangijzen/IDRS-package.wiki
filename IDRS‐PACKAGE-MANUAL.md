@@ -38,14 +38,13 @@ Downloading the package on your computer will create the following directory str
 > > > * stommel.f90: ocean circulation
 > > > * wedge_neumann.f90: geoacoustics
 > > > * wedge_sommerfeld.f90: geoacoustics 
-
 > > > > **DATA** Data in matrix-market format needed by the test problems. 
+> > > > > **OCEAN_DATA** for ocean problems sag and stommel
+> > > > > **PAGERANK_DATA** for ranking problem pagerank
+> > > > > **ROOM_DATA** for acoustic problems room_neumann and room_impedance
+> > > > > **WEDGE_DATA** for Helmholtz problem wedge_neumann and wedge_sommerfeld
 
-> > > > > **OCEAN_DATA** for ocean problems Sag and Stommel in matrix-market format
-
-> > > > > WEDGE_DATA for Helmholtz problem Wedge
-
-> > > > RANDOM dense random test problems
+> > > > **TEST_FORMATS** dense random test problems
 
 > > > STENCIL test problems that use stencil-based matrix-vector multiplication 
 
