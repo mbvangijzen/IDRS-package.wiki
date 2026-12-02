@@ -38,7 +38,7 @@ Downloading the package on your computer will create the following directory str
 > > > * wedge_neumann.f90: geoacoustics
 > > > * wedge_sommerfeld.f90: geoacoustics 
 
-> > > > **DATA** Data in matrix-market format needed by the test problems.
+> > > > **DATA** Data in matrix-market format needed by the test problems. Contains:
 
 > > > > > **OCEAN_DATA** for ocean problems sag and stommel.
 
