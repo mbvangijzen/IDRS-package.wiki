@@ -1,5 +1,5 @@
 # Installing the package
-## Installation
+## Downloading and installing
 First make a clone of the package on your local machine. The directories with examples contain makefiles. Modify the makefiles to have them call the correct compiler. The package requires a Fortran compiler that supports the 2018 standard. It has been tested with gfortran and with the intel-compilers ifort and ifx. The latter two compilers have built-in support for co-arrays. The gfortran compiler with the option coarray=single allows you to correctly compile the package but does not enable parallelization. Parallelization can be enabled using an opencoarrays library, which can be downloaded from http://www.opencoarrays.org. The package has been tested with the opencoarrays libraries for Linux and for macOS. Graphical output can be obtained using gnuplot, which can be downloaded from https://gnuplot.sourceforge.net. 
 Note that the opencoarrays library and gnuplot extend the functionality of the package, but they are not required. In fact, no external packages, programs, or libraries are required other than a Fortran compiler that supports the 2018 standard.
 
@@ -62,5 +62,19 @@ Downloading the package on your computer will create the following directory str
 
 > > > **TOP** Finite Elements topology optimization problems. Contains:
 > > > * top_opt.f90: four different topology optimization problems.
+
+# Using the Package, combining it with your won software
+## Setting the precision
+The precision with which the package calculates is determined by the parameters rp for real numbers, and cp for complex numbers. These parameters set the kind of real and complex numbers, and they should match the precision of the user routines that calls the routines in the package. The parameters rp and cp are set in the module precision_module, which is in the directory **IDRS**. By default, both the kind parameters are set to real64 (double precision).
+## Using the package
+The package can be used in different ways depending on the functionality that is wanted:
+
+1. Only the basic IDR(s) algorithms will be used. The matrix-vector multiplication and preconditioning operation need to be supplied by the user. A matrix type also needs to be provided.
+
+2. Both the IDR(s) algorithms and the polynomial and deflation preconditioners will be used. A user defined matrix type needs to be provided, together with routines to perform the matrix-vector multiplication. A stub routine needs to be provided for the matrix decomposition. 
+
+3. Both the IDR(s) algorithms and the polynomial preconditioners will be used, and the matrix is defined in one of the following standard formats: DENSE, COO, CRS, or CDS. In this case the user only needs to use the appropriate routine in the package to convert the matrix data in standard format to a matrix of  TYPE(USER_MATRIX). 
+
+
 
 
