@@ -63,7 +63,7 @@ Downloading the package on your computer will create the following directory str
 > > > **TOP** Finite Elements topology optimization problems. Contains:
 > > > * top_opt.f90: four different topology optimization problems.
 
-# Using the Package, combining it with your won software
+# Using the Package, combining it with your own software
 ## Setting the precision
 The precision with which the package calculates is determined by the parameters rp for real numbers, and cp for complex numbers. These parameters set the kind of real and complex numbers, and they should match the precision of the user routines that calls the routines in the package. The parameters rp and cp are set in the module precision_module, which is in the directory **IDRS**. By default, both the kind parameters are set to real64 (double precision).
 ## Using the package
