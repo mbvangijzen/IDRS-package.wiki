@@ -71,10 +71,74 @@ The package can be used in different ways depending on the functionality that is
 
 1. Only the basic IDR(s) algorithms will be used. The matrix-vector multiplication and preconditioning operation need to be supplied by the user. A matrix type also needs to be provided.
 
-2. Both the IDR(s) algorithms and the polynomial and deflation preconditioners will be used. A user defined matrix type needs to be provided, together with routines to perform the matrix-vector multiplication. A stub routine needs to be provided for the matrix decomposition. 
+2. Both the IDR(s) algorithms and the polynomial and deflation preconditioners will be used. A user defined matrix type needs to be provided, together with routines to perform the matrix-vector multiplication. Stub routine needs to be provided for the matrix decomposition and preconditiong operations. 
 
-3. Both the IDR(s) algorithms and the polynomial preconditioners will be used, and the matrix is defined in one of the following standard formats: DENSE, COO, CRS, or CDS. In this case the user only needs to use the appropriate routine in the package to convert the matrix data in standard format to a matrix of  TYPE(USER_MATRIX). 
+3. Both the IDR(s) algorithms and build-in preconditioners will be used, and the matrix is defined in one of the following standard formats: DENSE, COO, CRS, or CDS. In this case the user only needs to use the appropriate routine in the package to convert the matrix data in standard format to a matrix of  TYPE(USER_MATRIX). 
 
+### Only the basic IDR(s) algorithms will be used
+If only the basic IDR(s) algorithms are used, only the modules contained in the directory **IDRS/MODULES/IDRS_ALGORITHMS** are needed.
+#### What needs to be supplied by the user?
+The user must supply a module MATRIX_MODULE that defines the matrix-vector multiplication and the preconditioning operation. It should have the following structure:
 
+``
+MODULE MATRIX_MODULE
+   USE PRECISION MODULE
+   IMPLICIT NONE
+   TYPE:: MATRIX
+
+! Put here user defined variables needed to perform the matrix-vector
+! and preconditioning operation.
+
+   END TYPE MATRIX
+
+! Overload * to define the matrix-vector multiplication using the matrix type
+   INTERFACE OPERATOR(*)
+      MODULE PROCEDURE RMATVEC, CMATVEC
+   END INTERFACE
+! Overload / to define the preconditioning operation using the matrix type
+   INTERFACE OPERATOR(/)
+      MODULE PROCEDURE RPRECON, CPRECON
+   END INTERFACE
+
+CONTAINS
+
+   FUNCTION CMATVEC( A, V ) RESULT(W)
+      TYPE(MATRIX), INTENT(IN)          :: A
+      COMPLEX(KIND=CP), INTENT(IN)      :: V(:)
+      COMPLEX(KIND=CP)                  :: W(SIZE(V))
+
+! Add declarations and statements for the complex matrix-vector multiplication
+
+   END FUNCTION CMATVEC
+
+   FUNCTION RMATVEC( A, V ) RESULT(W)
+      TYPE(MATRIX), INTENT(IN)          :: A
+      REAL(KIND=RP), INTENT(IN)         :: V(:)
+      REAL(KIND=RP)                     :: W(SIZE(V))
+
+! Add declarations and statements for the real matrix-vector multiplication
+
+   END FUNCTION RMATVEC
+
+   FUNCTION CPRECON( A, V ) RESULT(W)
+      TYPE(MATRIX), INTENT(IN)          :: A
+      COMPLEX(KIND=CP), INTENT(IN)      :: V(:)
+      COMPLEX(KIND=CP)                  :: W(SIZE(V))
+
+! Add declarations and statements for the complex preconditioning operation
+
+   END FUNCTION CPRECON
+
+   FUNCTION RPRECON( A, V ) RESULT(W)
+      TYPE(MATRIX), INTENT(IN)          :: A
+      REAL(KIND=RP), INTENT(IN)         :: V(:)
+      REAL(KIND=RP)                     :: W(SIZE(V))
+
+! Add declarations and statements for the real preconditioning operation
+
+   END FUNCTION RPRECON
+
+END MODULE MATRIX_MODULE
+''
 
 
