@@ -142,9 +142,9 @@ END MODULE MATRIX_MODULE
 ```
 
 #### Calling the IDR(s) algorithms
-With the MATRIX_MODULE available, the routines in the IDRS_MODULE can be used. The module IDRS_MODULE is at the heart of the package. It contains the four IDRS-algorithms: IDRS, QMRIDR, MSIDRS and MSQMRIDR. IDRS and QMRIDR solve the equation\ 
-$$
+With the MATRIX_MODULE available, the routines in the IDRS_MODULE can be used. The module IDRS_MODULE is at the heart of the package. It contains the four IDRS-algorithms: IDRS, QMRIDR, MSIDRS and MSQMRIDR. IDRS and QMRIDR solve the equation
+```math
   {\bf AP}^{-1}{\bf y} = {\bf b} ~~~~ {\bf x} = {\bg P}^{-1}{\bf y},
-$$
+```
 with ${\bf A}$ the system matrix, ${\bf b}$ the known right-hand side vector, ${\bf x}$ the solution and ${\bf P}$ the preconditioner. The system is iteratively solved until the norm of the residual ${\bf b}-{\bf Ax}^k$ after $k$ iterations satisfies
 
