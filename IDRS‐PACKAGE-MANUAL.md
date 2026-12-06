@@ -80,7 +80,7 @@ If only the basic IDR(s) algorithms are used, only the modules contained in the 
 #### What needs to be supplied by the user?
 The user must supply a module MATRIX_MODULE that defines the matrix-vector multiplication and the preconditioning operation. It should have the following structure:
 
-`
+``
 MODULE MATRIX_MODULE
    USE PRECISION MODULE
    IMPLICIT NONE
@@ -139,6 +139,6 @@ CONTAINS
    END FUNCTION RPRECON
 
 END MODULE MATRIX_MODULE
-`
+``
 
 
