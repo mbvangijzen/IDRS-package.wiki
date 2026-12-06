@@ -150,5 +150,20 @@ with $A$ the system matrix, $b$ the known right-hand side vector, $x$ the soluti
 ```math
      \|b-Ax^k\| < \|b\| \epsilon
 ```
-with $\epsilon$ the required toerance.
+with $\epsilon$ the required tolerance, or until $k$ reaches a maximum allowed number of iterations.
 
+
+MSIDRS and MSQMRIDR solve the sequence of shifted equations
+```math
+  (AP^{-1} - \sigma ) y = b ~~~~ x = P^{-1}y,
+```
+for a number of shifts $\sigma$. Here $I$ is the identity matrix, and $P$ should be viewed as the shift matrix, rather than the preconditioner. These systems are iteratively solved until the norms of the residuals satisfy
+```math
+     \|b-(A-\sigma P)x^k\|/\|b\| < \epsilon
+```
+or until $k$ exceeds the maximum number of iterations that is allowed.
+To make the four IDR functions available, add the statement  
+```
+use idrs_module
+```
+to the program unit that calls the functions. The functions are called as follows:
