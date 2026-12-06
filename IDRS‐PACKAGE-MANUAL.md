@@ -71,7 +71,7 @@ The package can be used in different ways depending on the functionality that is
 
 1. Only the basic IDR(s) algorithms will be used. The matrix-vector multiplication and preconditioning operation need to be supplied by the user. A matrix type also needs to be provided.
 
-2. Both the IDR(s) algorithms and the polynomial and deflation preconditioners will be used. A user defined matrix type needs to be provided, together with routines to perform the matrix-vector multiplication. Stub routine needs to be provided for the matrix decomposition and preconditiong operations. 
+2. Both the IDR(s) algorithms and the polynomial and deflation preconditioners will be used. A user defined matrix type needs to be provided, together with routines to perform the matrix-vector multiplication. Stub routines need to be provided for the matrix decomposition and preconditioning operations. 
 
 3. Both the IDR(s) algorithms and build-in preconditioners will be used, and the matrix is defined in one of the following standard formats: DENSE, COO, CRS, or CDS. In this case the user only needs to use the appropriate routine in the package to convert the matrix data in standard format to a matrix of  TYPE(USER_MATRIX). 
 
@@ -141,4 +141,10 @@ CONTAINS
 END MODULE MATRIX_MODULE
 ```
 
+#### Calling the IDR(s) algorithms
+With the MATRIX_MODULE available, the routines in the IDRS_MODULE can be used. The module IDRS_MODULE is at the heart of the package. It contains the four IDRS-algorithms: IDRS, QMRIDR, MSIDRS and MSQMRIDR. IDRS and QMRIDR solve the equation 
+$$
+  {\bf AP}^{-1}{\bf y} = {\bf b} ~~~~ {\bf x} = {\bg P}^{-1}{\bf y},
+$$
+with ${\bf A}$ the system matrix, ${\bf b}$ the known right-hand side vector, ${\bf x}$ the solution and ${\bf P}$ the preconditioner. The system is iteratively solved until the norm of the residual ${\bf b}-{\bf Ax}^k$ after $k$ iterations satisfies
 
