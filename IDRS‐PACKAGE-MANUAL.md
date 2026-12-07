@@ -886,9 +886,7 @@ href="file:////Users/mvangijzen/Library/Group%20Containers/UBF8T346G9.Office/Tem
 div.WordSection1
 	{page:WordSection1;}
 -->
-</style>
-<!--[if gte mso 10]>
-<style>
+
  /* Style Definitions */
  table.MsoNormalTable
 	{mso-style-name:"Table Normal";
@@ -950,15 +948,15 @@ M1 | type(matrix), optional, input | Preconditioner
 tolerance | real(kind=rp), optional, input, default 1e-6 | Termination criterion
 maximum_iterations | integer, optional, input, default min(2*n,1000) | Maximum number of iterations
 variant | integer, optional, input, default 1 | Variant = 1: idrs, 2: bicgstab
-flag | integer, optional, output | Convergence flag:   flag = 0: normal termination   flag = 1: maximum iterations                  reached   flag = 2: accuracy above                   tolerance   flag = 3: break down
+flag | integer, optional, output | Convergence flag: flag = 0: normal termination; flag = 1: maximum iterations                  
+reached; flag = 2: accuracy above tolerance; flag = 3: break down
 relres | real(kind=rp), optional, output | Relative residual norm
 iterations | integer, optional, output | Number of iterations to converge
 x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
 U0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n*s | Initial search space. See also the function   ritz_idrs.
-omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. See also the   function ritz_idrs
+omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
-H | real(kind=rp) or complex(kind=cp), optional, output, assumed shape   array of size (nritz+1)*nritz, with nritz the number of wanted ritz values. | Hessenberg matrix whose eigenvalues are the   ritz values, see als the function ritz_idrs
-
+H | real(kind=rp) or complex(kind=cp), optional, output, assumed shape   array of size (nritz+1)*nritz, with nritz the number of wanted ritz values. | Hessenberg matrix whose eigenvalues are the   ritz values
 
 
 <!--EndFragment-->
