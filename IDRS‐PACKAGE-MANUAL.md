@@ -169,7 +169,7 @@ use idrs_module
 to the program unit that calls the functions. The functions are called as follows:
 
 Function IDRS
-```math
+```
 x = IDRS( A, b, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations,  x0, U0, omega, resvec, H )
 ```
 The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n, with n the problem size. The parameters are as follows:
