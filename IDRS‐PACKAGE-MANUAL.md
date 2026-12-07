@@ -178,8 +178,7 @@ M1 | type(matrix), optional, input | Preconditioner
 tolerance | real(kind=rp), optional, input, default 1e-6 | Termination criterion
 maximum_iterations | integer, optional, input, default min(2*n,1000) | Maximum number of iterations
 variant | integer, optional, input, default 1 | Variant = 1: idrs, 2: bicgstab
-flag | integer, optional, output | Convergence flag: * flag = 0: normal termination * flag = 1: maximum iterations                  
-reached * flag = 2: accuracy above tolerance * flag = 3: break down
+flag | integer, optional, output | Convergence flag: 0. normal termination 1. maximum iterations reached 2. accuracy above tolerance 3. break down
 relres | real(kind=rp), optional, output | Relative residual norm
 iterations | integer, optional, output | Number of iterations to converge
 x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
