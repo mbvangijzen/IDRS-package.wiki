@@ -168,6 +168,11 @@ use idrs_module
 ```
 to the program unit that calls the functions. The functions are called as follows:
 
+Function IDRS
+```math
+x = IDRS( A, b, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations,  x0, U0, omega, resvec, H )
+```
+The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n, with n the problem size. The parameters are as follows:
 
 Parameter | Type | Meaning
 -- | -- | --
@@ -187,4 +192,4 @@ omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape arra
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
 H | real(kind=rp) or complex(kind=cp), optional, output, assumed shape   array of size (nritz+1)*nritz, with nritz the number of wanted ritz values. | Hessenberg matrix whose eigenvalues are the   ritz values
 
-
+**Table 1: Parameter list IDRS**
