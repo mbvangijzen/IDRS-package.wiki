@@ -223,4 +223,4 @@ omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape arra
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
 
 
-**Table 1: Parameter list IDRS**
+**Table 1: Parameter list QMRIDR**
