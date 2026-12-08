@@ -180,7 +180,7 @@ A | type(matrix), required, input | System matrix
 b | real(kind=rp) or complex(kind=cp), required, assumed shape array of   size n | Right-hand-side vector
 s | integer > 0, required, input | Size of shadow space
 M1 | type(matrix), optional, input | Preconditioner
-tolerance | real(kind=rp), optional, input, default 1e-6 | Termination criterion
+tolerance | real(kind=rp), optional, input, default square root of relative machine precision | Termination criterion
 maximum_iterations | integer, optional, input, default min(2*n,1000) | Maximum number of iterations
 variant | integer, optional, input, default 1 | Variant = 1: idrs, 2: bicgstab
 flag | integer, optional, output | flag=0: normal termination<br/>flag=1 maximum iterations reached<br/>flag=2: accuracy above tolerance<br/>flag=3: break down
