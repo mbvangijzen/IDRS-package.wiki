@@ -168,9 +168,10 @@ use idrs_module
 ```
 to the program unit that calls the functions. The functions are called as follows:
 
-Function IDRS
+_Function IDRS_
 ```
-x = IDRS( A, b, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations,  x0, U0, omega, resvec, H )
+x = IDRS( A, b, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations,  &
+          x0, U0, omega, resvec, H )
 ```
 The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n, with n the problem size. The parameters are as follows:
 
@@ -186,10 +187,39 @@ variant | integer, optional, input, default: 1 | Variant = 1: idrs, 2: bicgstab
 flag | integer, optional, output | flag=0: normal termination<br/>flag=1 maximum iterations reached<br/>flag=2: accuracy above tolerance<br/>flag=3: break down
 relres | real(kind=rp), optional, output | Relative residual norm
 iterations | integer, optional, output | Number of iterations to converge
-x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
-U0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n*s | Initial search space. 
+x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape array of size n | Initial guess
+U0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape array of size n*s | Initial search space. 
 omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
-H | real(kind=rp) or complex(kind=cp), optional, output, assumed shape   array of size (nritz+1)*nritz, with nritz the number of wanted ritz values. | Hessenberg matrix whose eigenvalues are the ritz values
+H | real(kind=rp) or complex(kind=cp), optional, output, assumed shape array of size (nritz+1)*nritz, with nritz the number of wanted ritz values. | Hessenberg matrix whose eigenvalues are the ritz values
+
+**Table 1: Parameter list IDRS**
+
+
+_Function QMRIDR_
+```
+x = QMRIDR( A, b, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations, &
+            inner_s, inner_tolerance, inner_iterations, x0, omega, resvec )
+```
+The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n, with n the problem size. The parameters are as follows:
+
+Parameter | Type | Meaning
+-- | -- | --
+A | type(matrix), required, input | System matrix
+b | real(kind=rp) or complex(kind=cp), required, assumed shape array of   size n | Right-hand-side vector
+s | integer > 0, required, input | Size of shadow space
+M1 | type(matrix), optional, input | Preconditioner
+tolerance | real(kind=rp), optional, input, default: square root of relative machine precision | Termination criterion
+maximum_iterations | integer, optional, input, default: min(2*n,1000) | Maximum number of iterations
+variant | integer, optional, input, default: 1 | Variant = 1: idrs, 2: bicgstab
+flag | integer, optional, output | flag=0: normal termination<br/>flag=1 maximum iterations reached<br/>flag=2: accuracy above tolerance<br/>flag=3: break down
+relres | real(kind=rp), optional, output | Relative residual norm
+iterations | integer, optional, output | Number of iterations to converge
+inner_s | integer, optional, input | Parameter s for inner iterations. Default: inner_s = 4
+inner_tol | real(kind=rp), optional, input | Parameter s for inner iterations. Default: inner_s = 4
+x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
+omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
+resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
+
 
 **Table 1: Parameter list IDRS**
