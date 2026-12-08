@@ -180,16 +180,16 @@ A | type(matrix), required, input | System matrix
 b | real(kind=rp) or complex(kind=cp), required, assumed shape array of   size n | Right-hand-side vector
 s | integer > 0, required, input | Size of shadow space
 M1 | type(matrix), optional, input | Preconditioner
-tolerance | real(kind=rp), optional, input, default square root of relative machine precision | Termination criterion
-maximum_iterations | integer, optional, input, default min(2*n,1000) | Maximum number of iterations
-variant | integer, optional, input, default 1 | Variant = 1: idrs, 2: bicgstab
+tolerance | real(kind=rp), optional, input, default: square root of relative machine precision | Termination criterion
+maximum_iterations | integer, optional, input, default: min(2*n,1000) | Maximum number of iterations
+variant | integer, optional, input, default: 1 | Variant = 1: idrs, 2: bicgstab
 flag | integer, optional, output | flag=0: normal termination<br/>flag=1 maximum iterations reached<br/>flag=2: accuracy above tolerance<br/>flag=3: break down
 relres | real(kind=rp), optional, output | Relative residual norm
 iterations | integer, optional, output | Number of iterations to converge
 x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
-U0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n*s | Initial search space. See also the function   ritz_idrs.
+U0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n*s | Initial search space. 
 omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
-H | real(kind=rp) or complex(kind=cp), optional, output, assumed shape   array of size (nritz+1)*nritz, with nritz the number of wanted ritz values. | Hessenberg matrix whose eigenvalues are the   ritz values
+H | real(kind=rp) or complex(kind=cp), optional, output, assumed shape   array of size (nritz+1)*nritz, with nritz the number of wanted ritz values. | Hessenberg matrix whose eigenvalues are the ritz values
 
 **Table 1: Parameter list IDRS**
