@@ -216,7 +216,8 @@ flag | integer, optional, output | flag=0: normal termination<br/>flag=1 maximum
 relres | real(kind=rp), optional, output | Relative residual norm
 iterations | integer, optional, output | Number of iterations to converge
 inner_s | integer, optional, input | Parameter s for inner iterations. Default: inner_s = 4
-inner_tol | real(kind=rp), optional, input | Parameter s for inner iterations. Default: inner_s = 4
+inner_tolerance | real(kind=rp), optional, input | Tolerance for inner iterations. Default: inner_tolerance = 1.e-1
+inner_iterations | integer, optional, input | Maximum number of inner iterations. Default: inner_iterations = 0
 x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
 omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
