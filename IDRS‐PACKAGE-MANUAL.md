@@ -248,7 +248,7 @@ relres | real(kind=rp), optional, output | Relative residual norm
 iterations | integer, optional, output | Number of iterations to converge
 omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
-colfac | real(kind=rp)   or complex(kind=cp), output | Only for internal use
+colfac | real(kind=rp)   or complex(kind=cp), optional, output | Only for internal use
 
 **Table 3: Parameter list MSIDRS**
 
@@ -258,7 +258,7 @@ _Function MSQMRIDR_
 x = MSQMRIDR( A, b, sigma, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations, &
               inner_s, inner_tolerance, inner_iterations, omega, resvec )
 ```
-The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n x N_sigma, with n the problem size and n_sigma the number of shifts. The parameters are as follows:
+The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n x n_sigma, with n the problem size and n_sigma the number of shifts. The parameters are as follows:
 
 Parameter | Type | Meaning
 -- | -- | --
