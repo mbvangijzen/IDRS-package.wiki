@@ -223,4 +223,61 @@ omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape arra
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
 
 
-**Table 1: Parameter list QMRIDR**
+**Table 2: Parameter list QMRIDR**
+
+
+_Function MSIDRS_
+```
+x = MSIDRS( A, b, sigma, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations,  &
+            omega, resvec, colfac )
+```
+The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n x n_sigma, with n the problem size, and n_sigma the number of shifts. The parameters are as follows:
+
+Parameter | Type | Meaning
+-- | -- | --
+A | type(matrix), required, input | System matrix
+b | real(kind=rp) or complex(kind=cp), required, assumed shape array of size n | Right-hand-side vector
+sigma | real(kind=rp) or complex(kind=cp), required, assumed shape array of size n_sigma | The shifts
+s | integer > 0, required, input | Size of shadow space
+M1 | type(matrix), optional, input | Preconditioner
+tolerance | real(kind=rp), optional, input, default: square root of relative machine precision | Termination criterion
+maximum_iterations | integer, optional, input, default: min(2*n,1000) | Maximum number of iterations
+variant | integer, optional, input, default: 1 | Variant = 1: idrs, 2: bicgstab
+flag | integer, optional, output | flag=0: normal termination<br/>flag=1: maximum iterations reached<br/>flag=2: accuracy above tolerance<br/>flag=3: break down
+relres | real(kind=rp), optional, output | Relative residual norm
+iterations | integer, optional, output | Number of iterations to converge
+omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
+resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
+colfac | real(kind=rp)   or complex(kind=cp), output | Only for internal use
+
+**Table 3: Parameter list MSIDRS**
+
+
+_Function QMRIDR_
+```
+x = QMRIDR( A, b, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations, &
+            inner_s, inner_tolerance, inner_iterations, x0, omega, resvec )
+```
+The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n, with n the problem size. The parameters are as follows:
+
+Parameter | Type | Meaning
+-- | -- | --
+A | type(matrix), required, input | System matrix
+b | real(kind=rp) or complex(kind=cp), required, assumed shape array of   size n | Right-hand-side vector
+s | integer > 0, required, input | Size of shadow space
+M1 | type(matrix), optional, input | Preconditioner
+tolerance | real(kind=rp), optional, input, default: square root of relative machine precision | Termination criterion
+maximum_iterations | integer, optional, input, default: min(2*n,1000) | Maximum number of iterations
+variant | integer, optional, input, default: 1 | Variant = 1: idrs, 2: bicgstab
+flag | integer, optional, output | flag=0: normal termination<br/>flag=1: maximum iterations reached<br/>flag=2: accuracy above tolerance<br/>flag=3: break down
+relres | real(kind=rp), optional, output | Relative residual norm
+iterations | integer, optional, output | Number of iterations to converge
+inner_s | integer, optional, input | Parameter s for inner iterations. Default: inner_s = 4
+inner_tolerance | real(kind=rp), optional, input | Tolerance for inner iterations. Default: inner_tolerance = 1.e-1
+inner_iterations | integer, optional, input | Maximum number of inner iterations. Default: inner_iterations = 0
+x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
+omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
+resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
+
+
+**Table 2: Parameter list QMRIDR**
