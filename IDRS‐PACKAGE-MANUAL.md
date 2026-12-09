@@ -63,7 +63,7 @@ Downloading the package on your computer will create the following directory str
 > > > **TOP** Finite Elements topology optimization problems. Contains:
 > > > * top_opt.f90: four different topology optimization problems.
 
-# Using the Package, combining it with your own software
+# Using the package, combining it with your own software
 ## Setting the precision
 The precision with which the package calculates is determined by the parameters rp for real numbers, and cp for complex numbers. These parameters set the kind of real and complex numbers, and they should match the precision of the user routines that calls the routines in the package. The parameters rp and cp are set in the module precision_module, which is in the directory **IDRS**. By default, both the kind parameters are set to real64 (double precision).
 ## Using the package
@@ -75,8 +75,8 @@ The package can be used in different ways depending on the functionality that is
 
 3. Both the IDR algorithms and build-in preconditioners will be used, and the matrix is defined in one of the following standard formats: DENSE, COO, CRS, or CDS. In this case the user only needs to use the appropriate routine in the package to convert the matrix data in standard format to a matrix of  TYPE(USER_MATRIX). 
 
-### Only the basic IDR(s) algorithms will be used
-If only the basic IDR(s) algorithms are used, only the modules contained in the directory **IDRS/MODULES/IDRS_ALGORITHMS** are needed.
+### Only the basic IDR algorithms will be used
+If only the basic IDR algorithms are used, only the modules contained in the directory **IDRS/MODULES/IDRS_ALGORITHMS** are needed.
 #### What needs to be supplied by the user?
 The user must supply a module MATRIX_MODULE that defines the matrix-vector multiplication and the preconditioning operation. It should have the following structure:
 
@@ -221,7 +221,6 @@ inner_iterations | integer, optional, input | Maximum number of inner iterations
 x0 | real(kind=rp) or complex(kind=cp), optional, input, assumed shape   array of size n | Initial guess
 omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape array of size n_omega | User specified values for omega. 
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
-
 
 **Table 2: Parameter list QMRIDR**
 
