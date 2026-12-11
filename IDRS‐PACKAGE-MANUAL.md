@@ -71,11 +71,9 @@ The package can be used in different ways depending on the functionality that is
 
 1. Only the basic IDR algorithms will be used. The matrix-vector multiplication and preconditioning operation need to be supplied by the user. A matrix type also needs to be provided.
 
-2. Both the IDR algorithms and the polynomial and deflation preconditioners will be used. A user defined matrix type needs to be provided, together with routines to perform the matrix-vector multiplication. Stub routines need to be provided for the matrix decomposition and preconditioning operations. 
+2. The complete functionality of the package is used, including the command line interface, the build-in preconditioners and the graphical output. If the data is supplied in one of the four standard formats DENSE, COO, CRS, or CDS then the full functionality is unlocked using two simple function calls: one to convert the data to a matrix of TYPE(USER_MATRIX), and one function call to solve the system(s). If the matrix is given in a user defined format then the user has to supply the definition of TYPE(USER_MATRIX), and routines for setting up the preconditioner and performing the matrix-vector multiplication and the preconditioning operation.
 
-3. Both the IDR algorithms and build-in preconditioners will be used, and the matrix is defined in one of the following standard formats: DENSE, COO, CRS, or CDS. In this case the user only needs to use the appropriate routine in the package to convert the matrix data in standard format to a matrix of  TYPE(USER_MATRIX). 
-
-### Only the basic IDR algorithms will be used
+### Using only the basic IDR algorithms
 If only the basic IDR algorithms are used, only the modules contained in the directory **IDRS/MODULES/IDRS_ALGORITHMS** are needed.
 #### What needs to be supplied by the user?
 The user must supply a module MATRIX_MODULE that defines the matrix-vector multiplication and the preconditioning operation. It should have the following structure:
@@ -279,3 +277,5 @@ omega | real(kind=rp)   or complex(kind=cp), optional, input, assumed shape arra
 resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, optional, output | Residual norm for every iteration
 
 **Table 4: Parameter list MSQMRIDR**
+
+### Using the full functionality
