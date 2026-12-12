@@ -299,11 +299,11 @@ in which $K$, $C$, and $M$ are the stiffness matrix, damping matrix and mass mat
 _Multi shift:_
 
 ```math
-  (K + \sigma_i C + \sigma_i^2 M)P^{-1}y_{i,j} = b_j ~~~~ x_{i,j} = P^{-1}y_{i,j}, i=1,N_{sigma}, j=1,N_{rhs},
+  (K + \sigma_i C + \sigma_i^2 M)P^{-1}y_{i,j} = b_j ~~~~ x_{i,j} = P^{-1}y_{i,j}, ~~~~~ i=1,N_{\sigma}, ~~ j=1,N_{rhs},
 ```
 and
 ```math
-  (K - \sigma_i M)P^{-1}y_{i,j} = b_j ~~~~ x_{i,j} = P^{-1}y_{i,j}, i=1,N_{sigma}, j=1,N_{rhs},
+  (K - \sigma_i M)P^{-1}y_{i,j} = b_j ~~~~ x_{i,j} = P^{-1}y_{i,j}, ~~~~~ i=1,N_{\sigma}, ~~ j=1,N_{rhs},
 ```
 Here, the $\sigma_i$ are the shift parameter. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by multi-shift methods MSIDRS or MSQMRIDR. 
 
