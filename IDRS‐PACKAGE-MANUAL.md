@@ -279,3 +279,32 @@ resvec | real(kind=rp), assumed shape array of size maximum_iterations+1, option
 **Table 4: Parameter list MSQMRIDR**
 
 ### Using the full functionality
+To use the full functionality, all modules in the directory **MODULES** are needed.
+
+#### Structure of the systems
+
+The package can be used to solve the following systems:
+
+_Single shift:_
+
+```math
+  (K + \tau C + \tau^2 M)P^{-1}y_j = b_j ~~~~ x_j = P^{-1}y_j, j=1,N_{rhs},
+```
+and
+```math
+  (K - \tau M)P^{-1}y_j = b_j ~~~~ x_j = P^{-1}y_j, j=1,N_{rhs},
+```
+in which $K$, $C$, and $M$ are the stiffness matrix, damping matrix and mass matrix, respectively.  Here, $\tau$ is the single shift parameter. The number of right-hand-side vectors is $N_{rhs}. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by either IDRS or QMRIDR, with the solution of the previous system as initial guess.
+
+_Multi shift:_
+
+```math
+  (K + \sigma_i C + \sigma_i^2 M)P^{-1}y_{i,j} = b_j ~~~~ x_{i,j} = P^{-1}y_{i,j}, i=1,N_{sigma}, j=1,N_{rhs},
+```
+and
+```math
+  (K - \sigma_i M)P^{-1}y_{i,j} = b_j ~~~~ x_{i,j} = P^{-1}y_{i,j}, i=1,N_{sigma}, j=1,N_{rhs},
+```
+Here, the $\sigma_i$ are the shift parameter. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by multi-shift methods MSIDRS or MSQMRIDR. 
+
+####
