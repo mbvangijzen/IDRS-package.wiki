@@ -294,7 +294,7 @@ and
 ```math
   (K - \tau M)P^{-1}y_j = b_j ~~~~ x_j = P^{-1}y_j, j=1,N_{rhs},
 ```
-in which $K$, $C$, and $M$ are the stiffness matrix, damping matrix and mass matrix, respectively.  Here, $\tau$ is the single shift parameter. The number of right-hand-side vectors is $N_{rhs}. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by either IDRS or QMRIDR, with the solution of the previous system as initial guess.
+in which $K$, $C$, and $M$ are the stiffness matrix, damping matrix and mass matrix, respectively.  Here, $\tau$ is the single shift parameter. The number of right-hand-side vectors is $N_{rhs}$. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by either IDRS or QMRIDR, with the solution of the previous system as initial guess.
 
 _Multi shift:_
 
@@ -307,4 +307,4 @@ and
 ```
 Here, the $\sigma_i$ are the shift parameter. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by multi-shift methods MSIDRS or MSQMRIDR. 
 
-####
+#### The preconditioners
