@@ -305,10 +305,10 @@ and
 ```math
   (K - \sigma_i M)P^{-1}y_{i,j} = b_j ~~~~ x_{i,j} = P^{-1}y_{i,j}, ~~~~~ i=1,N_{\sigma}, ~~ j=1,N_{rhs},
 ```
-Here, the $\sigma_i$ are the shift parameter. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by multi-shift methods MSIDRS or MSQMRIDR. 
+Here, the $\sigma_i$ are the shift parameters. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by multi-shift methods MSIDRS or MSQMRIDR. 
 
 #### The preconditioners
-The preconditioners that are included in the package are all suited to be combined with the multi-shift solvers. This puts a sincere constraint on the preconditioner, because it means that the preconditioned multishift problems as given in the previous section should first be cast into a standard shifted problem, e.g.
+The preconditioners that are included in the package are all suited to be combined with the multi-shift solvers. First, the multishift problems as given in the previous section should first be cast into a standard shifted problem, e.g.
 ```math
   (K-\sigma) M)x = b ~~\rightarrow~~ (KM^{-1}-\sigma I)y = b ~~~~ x = M^{-1}y ~~,
 ```
