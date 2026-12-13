@@ -308,3 +308,17 @@ and
 Here, the $\sigma_i$ are the shift parameter. The preconditioner $P$ is setup once for all the systems. Next, the $N_{rhs}$ systems are solved one be one by multi-shift methods MSIDRS or MSQMRIDR. 
 
 #### The preconditioners
+The preconditioners that are included in the package are all suited to be combined with the multi-shift solvers. This puts a sincere constraint on the preconditioner, because it means that the preconditioned multishift problems as given in the previous section should first be cast into a standard shifted problem, e.g.
+```math
+  (K-\sigma} M)x} = b ~~\rightarrow~~ (KM^{-1}-sigma I)y = b ~~~~ x = M^{-1}y ~~,
+```
+which has the desired form 
+```math
+  (A-\hat{\sigma} I)y = b ~~.
+```
+To precondition the above problem we require that the shifted preconditioned system can be written as a shifted preconditioned system, this is the preconditioner should have the property
+```math
+  (A-\hat{\sigma} I)P_\sigma^{-1}\hat{y} = b ~~~~  y = P_\sigma ^{-1}\hat{y}~~.
+```
+To the best of our knowledge only three preconditioners with this property exist:
+* _Shift-and-invert preconditioners_:- The preconditioner is defined by $P = (K + \eta C + \eta^2 M)$, with $\eta$ the shift parameter for the preconditioner. Clearly, in the single shift case, $\eta=\tau$ yields a preconditioner that is equal to the system matrix and convergence will occur in one iteration. The disadvantage is that this requires a complete LU decomposition of the system matrix which is not suited for large scale systems. The situation is different in the multi-shift case. In this case one $P$ is used with a shift $\eta$ that is applied to  the shift should be chosen such that the preconditioner $P$ should be effective for all shifts $\sigma_i$. 
