@@ -318,9 +318,9 @@ which has the desired form
 ```
 To precondition the above problem we require that the shifted preconditioned system can be written as a shifted preconditioned system, this is the preconditioner should have the property
 ```math
-  (A-\sigma I)P_\sigma^{-1}\hat{y} = b ~~\leftrightarrow ~~ (AP^-1-\hat{\sigma} I)\hat{y} = b,  ~~~~~ y = P_\sigma^{-1}\hat{y}
+  (A-\sigma I)P_\sigma^{-1}\hat{y} = b ~~\leftrightarrow ~~ (AP^{-1}-\hat{\sigma} I)\hat{y} = b,  ~~~~~ y = P_\sigma^{-1}\hat{y}
 ```
 To the best of our knowledge only three preconditioners with this property exist:
 * _Shift-and-invert preconditioners_: The preconditioner is defined by $P = (K + \eta C + \eta^2 M)$, with $\eta$ the shift parameter for the preconditioner. Clearly, in the single shift case, $\eta=\tau$ yields a preconditioner that is equal to the system matrix and convergence will occur in one iteration. The disadvantage is that this requires a complete LU decomposition of the system matrix which is not suited for large scale systems. The situation is different in the multi-shift case. In this case one $P$ is used with a shift $\eta$ that chosen such that the preconditioner $P$ is effective for a range of shifts $\sigma_i$. 
-* _Polynomial preconditioners_:
-* _Spectral deflation preconditioners_:
+* _Polynomial preconditioners_: Polynomial preconditioners are polynomials in the (possibly preconditioned) system matrix that yield an approximation for the inverse of the (preconditioned) system matrix. Polynomials preconditioners that are implemented are based on Chebyshev or Neumann polynomials.
+* _Spectral deflation preconditioners_: These preconditioners project out a deflation subspace. For multishift problems this has to be an invariant subspace. For standard problems this can also be an approximation of an invariant subspace.
