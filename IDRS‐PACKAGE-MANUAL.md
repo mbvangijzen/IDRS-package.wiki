@@ -326,3 +326,34 @@ To the best of our knowledge only three preconditioners with this property exist
 * _Spectral deflation preconditioners_: These preconditioners project out a deflation subspace. For multishift problems this has to be an invariant subspace. The package contains (experimental) IDR-based routines to compute such a subspace, but these are not very stable, which may lead to inaccurate results. This problem does not exist for standard problems, since for these problems any well defined deflation space can be used. 
 
 The three preconditioners can be combined. Moreover, polynomial preconditioners and deflation preconditioners only require matrix-vector multiplications to construct and apply them. The shift-and-invert preconditioner needs an LU decomposition to be constructed. Routines to do this are included in the package for the four standard formats.
+
+Option | Description | Default value
+-- | -- | --
+Solution methods |   |  
+-idrs | Use IDR(s) as the solution method. Requires (s > 0). | Enabled, s = 4
+-bicgstab | Use BiCGSTAB as the solution method. | Disabled
+-qmridr | Use QMRIDR as the solution method. | Disabled
+-idreig | Use IDR(s) as the solution method for eigenvalue problems. Requires (s > 0). | s = 4
+-bilanczos | Use Bi-Lanczos as the solution method. | Disabled
+Convergence control |   |  
+-maxit | Maximum number of iterations. | 1000
+-tol | Convergence tolerance. Stop when the relative residual satisfies (\|r\|/\|b\| < \text{tol}). | 1e-6
+Inner iterations |   |  
+-in_s | Parameter (s) for inner IDR(s) iterations when QMRIDR is used as the outer method. | 1
+-in_it | Maximum number of inner iterations. Only applicable to (MS)QMRIDR. | 0
+-in_tol | Convergence tolerance for inner iterations. | 1e-1
+Recycling and deflation |   |  
+-recycle | Construct a recycle space of dimension (s). | Disabled (no recycling)
+-omega | Use Ritz values as the parameter (\omega). | n_omega = 0
+-deflate | Construct a spectral deflation space of dimension n_deflate. | n_deflate = 0
+Preconditioning |   |  
+-chebyshev | Enable a Chebyshev polynomial preconditioner. Requires the polynomial degree as an additional parameter. | degree = 0
+-neumann | Enable a Neumann polynomial preconditioner. Requires the polynomial degree as an additional parameter. | degree = 0
+-hessenberg | Enable a Hessenberg preconditioner. Requires the polynomial degree as an additional parameter. | degree = 0
+-lu | Enable a shift-and-invert preconditioner based on LU factorization. | .false.
+Ritz values |   |  
+-ritz | Number of Ritz values to compute for determining the parameter of the polynomial preconditioner (PP). | 32
+Visualization |   |  
+-plot | Plot convergence history and/or Ritz values to the screen. Requires gnuplot. Options: ritz, conv, or all. | none
+-gif | Same functionality as -plot, but saves the plots as GIF files. | Disabled
+-jpeg | Same functionality as -plot, but saves the plots as JPEG files. | Disabled
