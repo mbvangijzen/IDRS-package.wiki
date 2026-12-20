@@ -334,6 +334,25 @@ _Function IDRS\_DRIVER_
 x = idrs_driver( K, b, sigma, M, C, P, center, foci, seed, shift, V )
 ```
 
+Argument | Description | Type / Dimensions | Required | Default / Notes
+-- | -- | -- | -- | --
+K | Stiffness matrix. | User-defined type user_matrix. | Yes |  
+b | Right-hand-side vector(s). | 1D, 2D, or 3D real or complex array. | Yes | Dimensions depend on the problem type.
+  | For standard single-RHS or multishift single-RHS problems. | 1D array of length N (number of local equations on the processor). |   |  
+  | For multiple-RHS problems. | 2D array. |   |  
+  | For multishift multiple-RHS problems. | 3D array b(N,N_sigma,N_rhs). |   |  
+sigma | Shifts of the multishift problem. | Real or complex array of length equal to the number of shifts. | No | If present, a multishift solver will be used.
+M | Mass matrix or preconditioning matrix. | User-defined type user_matrix. | No | Defaults to I (identity matrix).
+C | Damping matrix. | User-defined type user_matrix. | No | Defaults to 0.
+P | Preconditioner. | User-defined type user_matrix. | No | Defaults to I (identity matrix).
+center | Center around the spectrum of the preconditioned system matrix. | Complex scalar complex(kind=cp) or real scalar real(kind=rp). | No | Will be estimated if not specified.
+foci | Foci of the ellipse around the spectrum of the preconditioned system matrix. | Complex or scalar array of dimension 2. | No | Will be estimated if not specified.
+seed | Seed shift to the system. | Complex scalar complex(kind=cp) or real scalar real(kind=rp). | No | Defaults to the average of sigma.
+shift | Shift for the shift-and-invert preconditioner. | Complex scalar complex(kind=cp) or real scalar real(kind=rp). | No | Defaults to 0.
+V | Deflation space. | Complex complex(kind=cp) or real real(kind=rp) array of dimension N × N_deflation, where N_deflation is the number of deflation vectors. | No |  
+
+</div></div><p><span><span><strong>Note:</strong></span></span><span> I preserved the original wording of the technical descriptions, including </span><code><span>foci</span></code><span>'s scalar/array specification, which may be worth double-checking in the source documentation.</span></p><p><span>If you'd like, I can also provide this as a </span><span><span><strong>compact Markdown table suitable for a Fortran API reference or README</strong></span></span><span>.</span></p></div></div></div>
+
 #### Running the program, command line parameters
 Option | Description | Default value
 -- | -- | --
