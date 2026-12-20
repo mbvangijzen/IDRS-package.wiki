@@ -171,12 +171,12 @@ _Function IDRS_
 x = IDRS( A, b, s, M1, tolerance, maximum_iterations, variant, flag, relres, iterations,  &
           x0, U0, omega, resvec, H )
 ```
-The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n, with n the problem size. The parameters are as follows:
+The result vector x is a real(kind=rp) or complex(kind=cp) assumed shape array of dimension n, with n the local problem size, i.e. the number of unknows on a processor. The parameters are as follows:
 
 Parameter | Type | Meaning
 -- | -- | --
 A | type(matrix), required, input | System matrix
-b | real(kind=rp) or complex(kind=cp), required, assumed shape array of   size n | Right-hand-side vector
+b | real(kind=rp) or complex(kind=cp), required, assumed shape array of size n | Right-hand-side vector
 s | integer > 0, required, input | Size of shadow space
 M1 | type(matrix), optional, input | Preconditioner
 tolerance | real(kind=rp), optional, input, default: square root of relative machine precision | Termination criterion
@@ -310,7 +310,7 @@ Here, the $\sigma_i$ are the shift parameters. The preconditioner $P$ is setup o
 #### The preconditioners
 The preconditioners that are included in the package are all suited to be combined with the multi-shift solvers. First, the multishift problems as given in the previous section should first be cast into a standard shifted problem, e.g.
 ```math
-  (K-\sigma) M)x = b ~~\rightarrow~~ (KM^{-1}-\sigma I)y = b ~~~~ x = M^{-1}y ~~,
+  (K-\sigma M)x = b ~~\rightarrow~~ (KM^{-1}-\sigma I)y = b ~~~~ x = M^{-1}y ~~,
 ```
 which has the desired form 
 ```math
@@ -327,6 +327,14 @@ To the best of our knowledge only three preconditioners with this property exist
 
 The three preconditioners can be combined. Moreover, polynomial preconditioners and deflation preconditioners only require matrix-vector multiplications to construct and apply them. The shift-and-invert preconditioner needs an LU decomposition to be constructed. Routines to do this are included in the package for the four standard formats.
 
+#### Calling the solvers
+
+_Function IDRS\_DRIVER
+```
+x = idrs_driver( K, b, sigma, M, C, P, center, foci, seed, shift, V )
+```
+
+#### Running the program, command line parameters
 Option | Description | Default value
 -- | -- | --
 Solution methods |   |  
