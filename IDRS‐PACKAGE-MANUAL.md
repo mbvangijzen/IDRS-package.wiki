@@ -329,7 +329,7 @@ The three preconditioners can be combined. Moreover, polynomial preconditioners 
 
 #### Calling the solvers
 
-_Function IDRS\_DRIVER
+_Function IDRS\_DRIVER_
 ```
 x = idrs_driver( K, b, sigma, M, C, P, center, foci, seed, shift, V )
 ```
